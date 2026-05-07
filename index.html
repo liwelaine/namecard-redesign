@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namecard.ai — Close 20× more deals with 5× less effort</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #FCDC2A;
+    --yellow-soft: #FEF6C8;
+    --yellow-dark: #F5CE0F;
+    --ink: #1C1917;
+    --text: #1C1917;
+    --text-muted: #57534E;
+    --text-subtle: #78716C;
+    --text-faint: #A8A29E;
+    --border-subtle: #E7E5E4;
+    --border-faint: #F5F5F4;
+    --bg: #FAFAF9;
+    --surface: #ffffff;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, .heading {
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .page {
+    max-width: 1200px;
+    margin: 24px auto;
+    background: var(--surface);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+  }
+
+  /* ============ NAV ============ */
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 32px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-name { font-weight: 600; font-size: 18px; letter-spacing: -0.025em; }
+  .logo-name span { color: var(--text-faint); font-weight: 500; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; }
+  .nav-links a { color: var(--ink); text-decoration: none; cursor: pointer; }
+  .nav-links a:hover { opacity: 0.7; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--ink);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    font-family: inherit;
+  }
+  .btn:hover { transform: translate(-1px, -1px); }
+  .btn:active { transform: translate(1px, 1px); }
+  .btn-yellow { background: var(--yellow); color: var(--ink); }
+  .btn-black { background: var(--ink); color: #fff; }
+  .btn-large { padding: 14px 26px; font-size: 15px; }
+  .btn-shadow { box-shadow: 0 1px 2px rgba(28,25,23,0.08), 0 4px 12px rgba(28,25,23,0.08); }
+  .btn-shadow:hover { box-shadow: 0 2px 4px rgba(28,25,23,0.1), 0 8px 20px rgba(28,25,23,0.12); }
+  .btn-shadow:active { box-shadow: 0 1px 2px rgba(28,25,23,0.08); transform: translate(0, 1px); }
+
+  /* ============ HERO ============ */
+  .hero { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .hero-left { padding: 80px 40px 64px; display: flex; flex-direction: column; justify-content: center; }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    font-size: 12px; font-weight: 500;
+    margin-bottom: 28px;
+    width: fit-content;
+    color: var(--text-muted);
+  }
+  .badge-dot { width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; }
+
+  .hero h1 {
+    font-size: 60px; line-height: 1.05;
+    letter-spacing: -0.035em; font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .highlight {
+    background: var(--yellow);
+    padding: 0 8px;
+    border-radius: 4px;
+    display: inline-block; line-height: 1;
+  }
+  .hero-sub {
+    font-size: 18px; color: var(--text-muted);
+    max-width: 480px; margin-bottom: 36px;
+    line-height: 1.55;
+  }
+
+  .hero-ctas { display: flex; gap: 12px; }
+
+  /* Hero right — static product preview */
+  .hero-right {
+    background: #F5F5F4;
+    padding: 64px 40px;
+    display: flex; align-items: center; justify-content: center;
+    border-left: 1px solid var(--border-subtle);
+    min-height: 540px;
+  }
+  .preview-card {
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 20px;
+    width: 100%; max-width: 360px;
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 8px 24px rgba(28,25,23,0.06);
+  }
+  .preview-search {
+    display: flex; align-items: center; gap: 10px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    margin-bottom: 14px;
+  }
+  .preview-search i { color: var(--text-faint); font-size: 18px; }
+  .preview-search-text { font-size: 13px; font-weight: 500; }
+  .preview-label {
+    font-size: 11px; color: var(--text-faint);
+    margin-bottom: 12px;
+    letter-spacing: 0.05em; font-weight: 600;
+  }
+  .preview-list { display: flex; flex-direction: column; gap: 8px; }
+  .preview-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px;
+    background: #fafafa;
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+  }
+  .preview-item.featured {
+    background: #FAFAF9;
+    border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--yellow);
+  }
+  .preview-avatar {
+    width: 34px; height: 34px;
+    background: var(--ink); color: var(--yellow);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .preview-info { flex: 1; min-width: 0; }
+  .preview-name { font-size: 13px; font-weight: 500; }
+  .preview-meta { font-size: 11px; color: var(--text-subtle); }
+  .preview-mutuals {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--border-faint);
+  }
+  .preview-mutuals.hot { background: var(--yellow); }
+  .preview-cta {
+    margin-top: 14px; width: 100%;
+    background: var(--ink); color: var(--yellow);
+    border: none;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .preview-cta:hover { background: #000; }
+
+  /* Stats row */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border-subtle);
+  }
+  .stat {
+    padding: 32px 32px;
+    border-right: 1px solid var(--border-subtle);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-value { font-size: 36px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
+
+  /* ============ SECTION ============ */
+  .section { padding: 80px 40px; border-top: 1px solid var(--border-subtle); }
+  .section-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    margin-bottom: 18px;
+    color: var(--text-muted);
+  }
+  .section-badge::before {
+    content: ''; width: 5px; height: 5px;
+    background: var(--yellow); border-radius: 50%;
+  }
+  .section h2 {
+    font-size: 44px; line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+    margin-bottom: 18px;
+    max-width: 720px;
+  }
+  .section-sub {
+    font-size: 16px; color: var(--text-muted);
+    max-width: 560px;
+    margin-bottom: 44px;
+  }
+
+  .split-card {
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 12px 32px rgba(28,25,23,0.06);
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+  .split-left { padding: 36px; border-right: 1px solid var(--border-subtle); }
+  .split-right { padding: 36px; background: var(--ink); color: #fff; }
+
+  .quote-label { font-size: 11px; color: var(--text-faint); margin-bottom: 10px; letter-spacing: 0.08em; font-weight: 600; }
+  .quote-text { font-size: 22px; line-height: 1.3; font-weight: 500; margin-bottom: 28px; }
+
+  .results-list { display: flex; flex-direction: column; gap: 10px; }
+  .result-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px;
+    background: #fafafa;
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+  }
+  .result-item.featured { background: var(--yellow-soft); border: 1.5px solid var(--yellow-dark); }
+  .result-avatar {
+    width: 36px; height: 36px;
+    background: var(--ink); color: var(--yellow);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .result-info { flex: 1; }
+  .result-name { font-size: 13px; font-weight: 500; }
+  .result-meta { font-size: 11px; color: var(--text-subtle); }
+  .result-tag {
+    font-size: 11px; font-weight: 600;
+    padding: 4px 10px;
+    background: var(--border-faint);
+    border-radius: 999px;
+  }
+  .result-tag.hot { background: var(--yellow); }
+
+  .panel-label {
+    font-size: 11px; color: var(--yellow);
+    margin-bottom: 28px;
+    letter-spacing: 0.1em; font-weight: 600;
+  }
+  .math-row { margin-bottom: 24px; }
+  .math-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .math-label { font-size: 13px; color: #A8A29E; }
+  .math-label.hot { color: var(--yellow); }
+  .math-value { font-size: 22px; font-weight: 600; }
+  .math-value.hot { color: var(--yellow); }
+  .math-bar { height: 6px; background: #292524; border-radius: 3px; overflow: hidden; }
+  .math-bar-fill { height: 100%; background: #57534E; }
+  .math-bar-fill.hot { background: var(--yellow); }
+
+  .bottom-line { padding-top: 20px; border-top: 1px solid #44403C; margin-top: 4px; }
+  .bottom-line-value {
+    font-size: 38px; line-height: 1; font-weight: 600;
+    color: var(--yellow);
+    margin-bottom: 10px;
+    letter-spacing: -0.03em;
+  }
+  .bottom-line-value-sub { color: #A8A29E; font-size: 16px; font-weight: 400; margin-left: 4px; }
+  .bottom-line-text { font-size: 13px; color: #A8A29E; line-height: 1.5; }
+
+  .panel-cta {
+    margin-top: 32px; width: 100%;
+    background: var(--yellow); color: var(--ink);
+    border: none;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .panel-cta:hover { background: var(--yellow-dark); }
+
+  /* ROI — collapsed by default */
+  .roi-section {
+    margin-top: 56px;
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 12px 32px rgba(28,25,23,0.06);
+    overflow: hidden;
+  }
+  .roi-static {
+    padding: 36px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 36px;
+  }
+  .roi-static-left { }
+  .roi-title {
+    font-size: 11px; color: var(--text-faint);
+    letter-spacing: 0.1em; font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .roi-heading {
+    font-size: 26px; font-weight: 600; line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+  }
+  .roi-example-text {
+    font-size: 14px; color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .roi-expand-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--ink);
+    color: #fff;
+    border: 1px solid var(--border-subtle);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+  .roi-expand-btn:hover { transform: translate(-1px, -1px); }
+
+  .roi-static-right {
+    background: var(--yellow);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.05);
+  }
+  .roi-result-label {
+    font-size: 11px; color: var(--ink);
+    letter-spacing: 0.1em; font-weight: 600;
+    opacity: 0.7; margin-bottom: 8px;
+  }
+  .roi-result-value { font-size: 42px; font-weight: 700; line-height: 1; margin-bottom: 14px; letter-spacing: -0.03em; }
+  .roi-breakdown {
+    display: flex; flex-direction: column; gap: 10px;
+    padding: 16px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 10px;
+    border: 1.5px solid var(--ink);
+  }
+  .roi-breakdown-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; }
+  .roi-breakdown-row strong { font-weight: 700; }
+
+  /* Expandable inputs */
+  .roi-expanded {
+    border-top: 1px solid var(--border-subtle);
+    padding: 36px;
+    background: #fafafa;
+    display: none;
+  }
+  .roi-expanded.open { display: block; }
+  .roi-expanded-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 8px;
+  }
+  .slider-group { }
+  .slider-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .slider-label { font-size: 13px; color: var(--text-muted); }
+  .slider-value {
+    font-size: 14px; font-weight: 700;
+    background: var(--yellow);
+    padding: 2px 10px;
+    border-radius: 6px;
+    border: 1.5px solid var(--ink);
+  }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #eee;
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    background: var(--ink);
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+  input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.15); }
+  input[type="range"]::-moz-range-thumb {
+    width: 22px; height: 22px;
+    background: var(--ink);
+    border: 2px solid var(--yellow);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  .also-section { margin-top: 48px; }
+  .also-label {
+    font-size: 11px; color: var(--text-subtle);
+    margin-bottom: 18px;
+    letter-spacing: 0.1em; font-weight: 600;
+  }
+  .also-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .also-card {
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 22px;
+    transition: border-color 0.15s;
+  }
+  .also-card:hover { border-color: var(--text-muted); }
+  .also-icon {
+    display: inline-flex;
+    width: 38px; height: 38px;
+    background: #F5F5F4;
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    align-items: center; justify-content: center;
+    margin-bottom: 14px;
+    color: var(--ink);
+  }
+  .also-icon i { font-size: 18px; }
+  .also-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; line-height: 1.3; }
+  .also-desc { font-size: 12px; color: var(--text-subtle); line-height: 1.4; }
+
+  /* PRICING */
+  .pricing-section { text-align: center; }
+  .pricing-section h2 { margin-left: auto; margin-right: auto; }
+  .pricing-section .section-sub { margin-left: auto; margin-right: auto; text-align: center; }
+
+  .billing-toggle {
+    display: inline-flex;
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 36px;
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.05);
+  }
+  .billing-toggle button {
+    padding: 8px 18px;
+    border: none;
+    background: transparent;
+    border-radius: 999px;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    color: var(--ink);
+    font-family: inherit;
+    transition: background 0.15s;
+  }
+  .billing-toggle button.active { background: var(--yellow); }
+  .save-badge {
+    display: inline-block;
+    margin-left: 6px;
+    background: var(--ink); color: var(--yellow);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr 1fr;
+    gap: 18px;
+    text-align: left;
+    margin-top: 8px;
+  }
+  .price-card {
+    padding: 32px 26px;
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.05);
+    position: relative;
+  }
+  .price-card.featured {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 16px 40px rgba(28,25,23,0.12);
+    transform: translateY(-10px);
+  }
+  .price-card.featured .price-tier { color: var(--yellow); }
+  .price-card.featured .price-number { color: #fff; }
+  .price-card.featured .price-period { color: #A8A29E; opacity: 1; }
+  .price-card.featured .price-tagline { color: #A8A29E; opacity: 1; }
+  .price-card.featured .price-cta {
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--yellow);
+  }
+  .price-card.featured .price-cta:hover { background: var(--yellow-dark); }
+  .price-card.featured .price-features { color: #E7E5E4; }
+  .price-card.featured .price-features i { color: var(--yellow); }
+  .featured-tag {
+    position: absolute;
+    top: -13px; left: 50%; transform: translateX(-50%);
+    background: var(--yellow); color: var(--ink);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .price-tier {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 14px; font-weight: 600; color: var(--text-faint);
+  }
+  .price-card.featured .price-tier { color: var(--yellow); }
+  .price-amount { display: flex; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+  .price-number { font-size: 46px; font-weight: 600; line-height: 1; transition: opacity 0.15s; letter-spacing: -0.03em; }
+  .price-period { font-size: 13px; color: var(--text-faint); }
+  .price-tagline { font-size: 13px; color: var(--text-subtle); margin-bottom: 26px; }
+  .price-cta {
+    width: 100%; padding: 12px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 26px;
+    border: 1px solid var(--border-subtle);
+    background: #fff; color: var(--ink);
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+  .price-cta:hover { background: #FAFAF9; border-color: var(--ink); }
+  .price-features { display: flex; flex-direction: column; gap: 11px; font-size: 13px; }
+  .price-features li { display: flex; gap: 10px; align-items: flex-start; list-style: none; }
+  .price-features i { font-size: 14px; margin-top: 2px; flex-shrink: 0; color: var(--text-muted); }
+
+  /* FAQ */
+  .faq-section { padding: 80px 40px; border-top: 1px solid var(--border-subtle); }
+  .faq-list {
+    max-width: 760px;
+    margin: 32px auto 0;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .faq-item {
+    background: #fff;
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.15s;
+  }
+  .faq-item.open { box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 4px 12px rgba(28,25,23,0.05); }
+  .faq-question {
+    width: 100%;
+    padding: 20px 22px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-size: 15px; font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    color: var(--ink);
+    font-family: inherit;
+  }
+  .faq-question:hover { background: var(--yellow-soft); }
+  .faq-icon {
+    width: 28px; height: 28px;
+    background: var(--yellow);
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease;
+  }
+  .faq-icon i { font-size: 14px; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--ink); }
+  .faq-item.open .faq-icon i { color: var(--yellow); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.25s ease, padding 0.25s ease;
+    padding: 0 22px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .faq-item.open .faq-answer { max-height: 320px; padding: 0 22px 20px; }
+
+  .cta-bar {
+    margin-top: 56px;
+    padding: 36px;
+    background: var(--ink); color: #fff;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 28px;
+    box-shadow: 0 1px 2px rgba(28,25,23,0.04), 0 16px 40px rgba(28,25,23,0.12);
+  }
+  .cta-bar-text { font-size: 24px; font-weight: 600; line-height: 1.25; margin-bottom: 8px; text-align: left; letter-spacing: -0.02em; }
+  .cta-bar-text-yellow { color: var(--yellow); }
+  .cta-bar-sub { font-size: 14px; color: #A8A29E; text-align: left; }
+  .cta-bar-buttons { display: flex; gap: 10px; flex-shrink: 0; }
+  .cta-bar-buttons button {
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    border: 2px solid;
+    font-family: inherit;
+  }
+  .cta-bar-buttons .btn-primary { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .cta-bar-buttons .btn-secondary { background: transparent; color: #fff; border-color: #fff; }
+
+  .footer {
+    padding: 32px 40px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--text-subtle);
+  }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--text-subtle); text-decoration: none; }
+  .footer-links a:hover { color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { border-left: none; border-top: 1px solid var(--border-subtle); min-height: 460px; }
+    .split-card { grid-template-columns: 1fr; }
+    .split-left { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .roi-static { grid-template-columns: 1fr; }
+    .roi-expanded-grid { grid-template-columns: 1fr; gap: 20px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .price-card.featured { transform: none; }
+    .also-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .hero h1 { font-size: 42px; letter-spacing: -0.035em; }
+    .section h2, .faq-section h2 { font-size: 32px; letter-spacing: -0.03em; }
+    .cta-bar { flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 600px) {
+    .nav { padding: 16px 20px; }
+    .nav-links { gap: 14px; font-size: 13px; }
+    .nav-links a:not(.btn) { display: none; }
+    .hero-left, .section, .faq-section { padding: 56px 24px; }
+    .hero-ctas { flex-direction: column; }
+    .hero-ctas .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <nav class="nav">
+    <div class="logo">
+      <svg width="34" height="34" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 8 L33 6 L35 28 L7 30 Z" fill="#FCDC2A" stroke="#1C1917" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="20" cy="16" r="3" fill="#1C1917"/>
+        <path d="M14 24 Q14 19 20 19 Q26 19 26 24" fill="#1C1917"/>
+        <path d="M5 30 L7 33 L35 31 L33 28" fill="#1C1917" stroke="#1C1917" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span class="logo-name">Namecard<span>.ai</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="#use-cases">Use cases</a>
+      <a href="#roi">ROI</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="#" class="btn btn-yellow">Book demo now</a>
+    </div>
+  </nav>
+
+  <!-- HERO — calm, no live search -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        <span>Trusted by 1M+ professionals</span>
+      </div>
+
+      <h1>
+        Close <span class="highlight">20× more deals</span><br>
+        with <em>5× less effort.</em>
+      </h1>
+
+      <p class="hero-sub">
+        Replace cold calls with warm intros. Get matched with verified buyers and the mutuals who can introduce you — in 3 days, not 3 months.
+      </p>
+
+      <div class="hero-ctas">
+        <button class="btn btn-yellow btn-large btn-shadow">Book demo now</button>
+        <button class="btn btn-black btn-large">Start free</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="preview-card">
+        <div class="preview-search">
+          <i class="ti ti-search"></i>
+          <span class="preview-search-text">I do tax prep for tech startups</span>
+        </div>
+        <div class="preview-label">3 MATCHES THIS WEEK</div>
+        <div class="preview-list">
+          <div class="preview-item featured">
+            <div class="preview-avatar">SF</div>
+            <div class="preview-info">
+              <div class="preview-name">Series A founder, 22 staff</div>
+              <div class="preview-meta">Posted "need accountant" · 2 days ago</div>
+            </div>
+            <div class="preview-mutuals hot">2 mutuals</div>
+          </div>
+          <div class="preview-item">
+            <div class="preview-avatar">JK</div>
+            <div class="preview-info">
+              <div class="preview-name">Pre-seed CEO, 8 staff</div>
+              <div class="preview-meta">Q4 close coming up · 5 days ago</div>
+            </div>
+            <div class="preview-mutuals">1 mutual</div>
+          </div>
+          <div class="preview-item">
+            <div class="preview-avatar">MR</div>
+            <div class="preview-info">
+              <div class="preview-name">Solo founder, fintech</div>
+              <div class="preview-meta">First-time hire · this week</div>
+            </div>
+            <div class="preview-mutuals">3 mutuals</div>
+          </div>
+        </div>
+        <button class="preview-cta">Request warm intro →</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-value">3 days</div>
+      <div class="stat-label">to first warm intro</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" style="background: var(--yellow); padding: 0 8px; border-radius: 4px; display: inline-block;">60%</div>
+      <div class="stat-label">reply rate vs &lt;2% cold</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">1M+</div>
+      <div class="stat-label">verified members</div>
+    </div>
+  </div>
+
+  <section class="section" id="use-cases">
+    <div class="section-badge">USE CASE · B2B SERVICE PROVIDERS</div>
+    <h2>Close <span class="highlight">5 deals from 5 intros</span>,<br>not 100 cold calls.</h2>
+    <p class="section-sub">
+      Tell us who you serve. Get matched daily with verified buyers asking for your service — plus the mutuals who can introduce you. Built for mortgage brokers, accountants, cleaners, notaries, agents, and every referral-driven business.
+    </p>
+
+    <div class="split-card">
+      <div class="split-left">
+        <div class="quote-label">YOU SAY</div>
+        <div class="quote-text">"I do tax prep for tech startups under 50 employees."</div>
+        <div class="quote-label">WE DELIVER, AUTOMATICALLY</div>
+        <div class="results-list">
+          <div class="result-item featured">
+            <div class="result-avatar">SF</div>
+            <div class="result-info">
+              <div class="result-name">Series A founder, 22 staff</div>
+              <div class="result-meta">Posted "need accountant" · 2 days ago</div>
+            </div>
+            <div class="result-tag hot">2 mutuals</div>
+          </div>
+          <div class="result-item">
+            <div class="result-avatar">JK</div>
+            <div class="result-info">
+              <div class="result-name">Pre-seed CEO, 8 staff</div>
+              <div class="result-meta">Q4 close coming up · 5 days ago</div>
+            </div>
+            <div class="result-tag">1 mutual</div>
+          </div>
+          <div class="result-item">
+            <div class="result-avatar">MR</div>
+            <div class="result-info">
+              <div class="result-name">Solo founder, fintech</div>
+              <div class="result-meta">First-time hire · this week</div>
+            </div>
+            <div class="result-tag">3 mutuals</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="split-right">
+        <div class="panel-label">THE BOTTOM LINE</div>
+        <div class="math-row">
+          <div class="math-header">
+            <span class="math-label">Cold calls per close</span>
+            <span class="math-value">~100</span>
+          </div>
+          <div class="math-bar"><div class="math-bar-fill" style="width: 100%;"></div></div>
+        </div>
+        <div class="math-row">
+          <div class="math-header">
+            <span class="math-label hot">Warm intros per close</span>
+            <span class="math-value hot">~5</span>
+          </div>
+          <div class="math-bar"><div class="math-bar-fill hot" style="width: 5%;"></div></div>
+        </div>
+        <div class="bottom-line">
+          <div class="bottom-line-value">
+            20×<span class="bottom-line-value-sub">less rejection</span>
+          </div>
+          <div class="bottom-line-text">
+            Same hours invested. Higher close rate. Scale your book without burning out.
+          </div>
+        </div>
+        <button class="panel-cta">Activate your warm-intro pipeline →</button>
+      </div>
+    </div>
+
+    <!-- ROI: static by default, expandable -->
+    <div class="roi-section" id="roi">
+      <div class="roi-static">
+        <div class="roi-static-left">
+          <div class="roi-title">REAL EXAMPLE · TAX PREP, $2,500 AVG DEAL</div>
+          <div class="roi-heading">For a typical accountant, warm intros add <span style="background: var(--yellow); padding: 0 6px; border-radius: 4px;">+$22,500/month</span>.</div>
+          <p class="roi-example-text">
+            That's based on 3 closes/month today and 4× efficiency from skipping cold outreach. Time saved: ~48h/month — almost a full work week back.
+          </p>
+          <button class="roi-expand-btn" id="roiExpandBtn">
+            <i class="ti ti-adjustments-horizontal"></i>
+            Try with your numbers
+          </button>
+        </div>
+
+        <div class="roi-static-right">
+          <div class="roi-result-label">EST. NEW MONTHLY REVENUE</div>
+          <div class="roi-result-value" id="roiValue">+$22,500</div>
+          <div class="roi-breakdown">
+            <div class="roi-breakdown-row">
+              <span>Today's revenue</span>
+              <strong id="todayRev">$7,500/mo</strong>
+            </div>
+            <div class="roi-breakdown-row">
+              <span>With warm intros</span>
+              <strong id="withRev">$30,000/mo</strong>
+            </div>
+            <div class="roi-breakdown-row">
+              <span>Time saved</span>
+              <strong id="timeSaved">48h/mo</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="roi-expanded" id="roiExpanded">
+        <div class="roi-expanded-grid">
+          <div class="slider-group">
+            <div class="slider-row">
+              <span class="slider-label">Average deal size</span>
+              <span class="slider-value" id="dealSizeOut">$2,500</span>
+            </div>
+            <input type="range" id="dealSize" min="500" max="20000" step="500" value="2500" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-row">
+              <span class="slider-label">Closes/month today</span>
+              <span class="slider-value" id="closesOut">3</span>
+            </div>
+            <input type="range" id="closes" min="1" max="30" step="1" value="3" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-row">
+              <span class="slider-label">Hours/week on cold outreach</span>
+              <span class="slider-value" id="hoursOut">15h</span>
+            </div>
+            <input type="range" id="hours" min="2" max="40" step="1" value="15" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="also-section">
+      <div class="also-label">ALSO POWERING</div>
+      <div class="also-grid">
+        <div class="also-card">
+          <div class="also-icon"><i class="ti ti-world"></i></div>
+          <div class="also-title">Find 3 distributors in 2 weeks</div>
+          <div class="also-desc">Cross-network access to global resellers and channel partners.</div>
+        </div>
+        <div class="also-card">
+          <div class="also-icon"><i class="ti ti-calendar-event"></i></div>
+          <div class="also-title">Book 8–10 meetings before you fly</div>
+          <div class="also-desc">10× ROI vs wandering booths at COMPUTEX, MWC, RSA.</div>
+        </div>
+        <div class="also-card">
+          <div class="also-icon"><i class="ti ti-microphone"></i></div>
+          <div class="also-title">65% attendees make 3+ connections</div>
+          <div class="also-desc">AI matchmaking for 15K+ attendee events. Custom pricing.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pricing-section" id="pricing">
+    <div style="text-align: center;">
+      <div class="section-badge">PRICING</div>
+      <h2>Activate your pipeline today,<br>pay <span class="highlight">when it works.</span></h2>
+      <p class="section-sub">No card required. Cancel anytime. Start closing in 3 days.</p>
+      <div class="billing-toggle">
+        <button class="active" data-billing="monthly">Monthly</button>
+        <button data-billing="annually">Annually <span class="save-badge">Save 17%</span></button>
+      </div>
+    </div>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Free</div>
+        <div class="price-amount">
+          <span class="price-number">$0</span>
+          <span class="price-period">/mo</span>
+        </div>
+        <div class="price-tagline">Test the network risk-free</div>
+        <button class="price-cta">Start free now</button>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i><span>3–5 opportunities/week</span></li>
+          <li><i class="ti ti-check"></i><span>See mutual connections</span></li>
+          <li><i class="ti ti-check"></i><span>Send intro requests</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card featured">
+        <div class="featured-tag">MOST POPULAR</div>
+        <div class="price-tier">Professional</div>
+        <div class="price-amount">
+          <span class="price-number" id="proPriceNumber">$49</span>
+          <span class="price-period" id="proPricePeriod">/mo</span>
+        </div>
+        <div class="price-tagline" id="proTagline">Scale your book without limits</div>
+        <button class="price-cta">Start 14-day trial →</button>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i><span>Unlimited opportunities &amp; search</span></li>
+          <li><i class="ti ti-check"></i><span>Priority matching — surface daily</span></li>
+          <li><i class="ti ti-check"></i><span>Full contact details unlocked</span></li>
+          <li><i class="ti ti-check"></i><span>Unlimited intro requests</span></li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Conference</div>
+        <div class="price-amount">
+          <span class="price-number">$199</span>
+          <span class="price-period">/event</span>
+        </div>
+        <div class="price-tagline">10× your ROI per event</div>
+        <button class="price-cta">Book demo now</button>
+        <ul class="price-features">
+          <li><i class="ti ti-check"></i><span>Find attendees pre-event</span></li>
+          <li><i class="ti ti-check"></i><span>Pre-schedule 8–10 meetings</span></li>
+          <li><i class="ti ti-check"></i><span>Available 2 weeks before event</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq-section" id="faq">
+    <div style="text-align: center;">
+      <div class="section-badge">QUESTIONS</div>
+      <h2 style="margin: 0 auto 18px;">Things people ask <span class="highlight">before signing up.</span></h2>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>What if my network is small? Will this still work for me?</span>
+          <span class="faq-icon"><i class="ti ti-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          That's exactly who Namecard.ai is built for. Our 1M+ member network means even a 50-person network gives you access to 10,000+ second-degree connections. We'll surface mutuals you didn't know you had — including from past employers, alumni networks, and conference attendees.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How long until I get my first warm intro?</span>
+          <span class="faq-icon"><i class="ti ti-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          The median user gets their first warm intro within 3 days of completing their profile. Your first 5 matches are typically surfaced within 24 hours. The bottleneck is usually how fast you write the intro request — we provide templates to make this 30 seconds.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>Can I cancel anytime? Is there a contract?</span>
+          <span class="faq-icon"><i class="ti ti-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Yes — cancel anytime, no contract, no questions asked. You keep access until the end of your current billing period. If you're not seeing results in your first 30 days on Professional, email contact@namecard.ai for a full refund.
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span>How is my data used? Is my network visible to others?</span>
+          <span class="faq-icon"><i class="ti ti-plus"></i></span>
+        </button>
+        <div class="faq-answer">
+          Your contact list is private and never shown to other users. We only reveal mutual paths after both parties opt in to the introduction. We never sell data, never email your contacts without your explicit request, and you can delete your account and all derived data at any time.
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-bar">
+      <div>
+        <div class="cta-bar-text">
+          Don't wait. <span class="cta-bar-text-yellow">Activate your pipeline.</span>
+        </div>
+        <div class="cta-bar-sub">First warm intro in 3 days, or your time back.</div>
+      </div>
+      <div class="cta-bar-buttons">
+        <button class="btn-primary">Start free</button>
+        <button class="btn-secondary">Book demo now</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>© Chainsight Pte. Ltd. · 68 Circular Road #02-01, Singapore 049422</div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="mailto:contact@namecard.ai">contact@namecard.ai</a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// ROI calculator — only updates when expanded
+function fmtMoney(n) { return '$' + Math.round(n).toLocaleString(); }
+function updateROI() {
+  const dealSize = parseInt(document.getElementById('dealSize').value);
+  const closes = parseInt(document.getElementById('closes').value);
+  const hours = parseInt(document.getElementById('hours').value);
+  document.getElementById('dealSizeOut').textContent = fmtMoney(dealSize);
+  document.getElementById('closesOut').textContent = closes;
+  document.getElementById('hoursOut').textContent = hours + 'h';
+  const todayRev = dealSize * closes;
+  const newCloses = closes * 4;
+  const newRev = dealSize * newCloses;
+  const lift = newRev - todayRev;
+  const timeSaved = Math.round(hours * 4 * 0.8);
+  document.getElementById('roiValue').textContent = '+' + fmtMoney(lift);
+  document.getElementById('todayRev').textContent = fmtMoney(todayRev) + '/mo';
+  document.getElementById('withRev').textContent = fmtMoney(newRev) + '/mo';
+  document.getElementById('timeSaved').textContent = timeSaved + 'h/mo';
+}
+['dealSize', 'closes', 'hours'].forEach(id => {
+  document.getElementById(id).addEventListener('input', updateROI);
+});
+
+// Expand ROI on click
+document.getElementById('roiExpandBtn').addEventListener('click', () => {
+  const expanded = document.getElementById('roiExpanded');
+  const btn = document.getElementById('roiExpandBtn');
+  expanded.classList.toggle('open');
+  if (expanded.classList.contains('open')) {
+    btn.innerHTML = '<i class="ti ti-x"></i> Hide calculator';
+    expanded.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  } else {
+    btn.innerHTML = '<i class="ti ti-adjustments-horizontal"></i> Try with your numbers';
+  }
+});
+
+// Pricing toggle
+const PRICES = {
+  monthly: { number: '$49', period: '/mo', tagline: 'Scale your book without limits' },
+  annually: { number: '$40', period: '/mo, billed annually', tagline: 'Save $108/year vs monthly' }
+};
+document.querySelectorAll('.billing-toggle button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.billing-toggle button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const p = PRICES[btn.getAttribute('data-billing')];
+    document.getElementById('proPriceNumber').textContent = p.number;
+    document.getElementById('proPricePeriod').textContent = p.period;
+    document.getElementById('proTagline').textContent = p.tagline;
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+</script>
+
+</body>
+</html>

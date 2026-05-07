@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namecard.ai — Workspace</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow: #FCDC2A;
+    --yellow-soft: #FEF6C8;
+    --yellow-dark: #F5CE0F;
+
+    --ink: #0F172A;
+    --text: #0F172A;
+    --text-muted: #475569;
+    --text-subtle: #64748B;
+    --text-faint: #94A3B8;
+
+    --border: #E2E8F0;
+    --border-soft: #F1F5F9;
+    --bg-app: #F8FAFC;
+    --bg-surface: #ffffff;
+    --bg-hover: #F1F5F9;
+    --bg-subtle: #F8FAFC;
+
+    --score-high: #15803D;
+    --score-mid: #B45309;
+    --score-low: #64748B;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 10px;
+    --radius-xl: 12px;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg-app);
+    color: var(--text);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3,
+  .matches-h1, .profile-name, .stat-value,
+  .search-h1, .roi-result-value, .match-name,
+  .profile-stat-value, .heading {
+    font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  .mono { font-family: 'JetBrains Mono', monospace; font-feature-settings: "ss02" 1, "ss03" 1; }
+
+  .app {
+    display: grid;
+    grid-template-columns: 232px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ============ SIDEBAR ============ */
+  .sidebar {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    padding: 18px 12px;
+    display: flex; flex-direction: column;
+    position: sticky; top: 0;
+    height: 100vh;
+  }
+  .sidebar-logo {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 10px 22px;
+  }
+  .sidebar-logo-name {
+    font-family: 'Geist', sans-serif;
+    font-weight: 600; font-size: 16px; letter-spacing: -0.025em;
+  }
+  .sidebar-logo-name span { color: var(--text-faint); font-weight: 500; }
+
+  .sidebar-section { margin-bottom: 16px; }
+  .sidebar-section-label {
+    font-size: 10px; color: var(--text-faint);
+    letter-spacing: 0.08em; font-weight: 600; text-transform: uppercase;
+    padding: 6px 12px; margin-bottom: 4px;
+  }
+  .sidebar-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: background 0.1s, color 0.1s;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+  }
+  .sidebar-item:hover { background: var(--bg-hover); color: var(--ink); }
+  .sidebar-item.active {
+    background: var(--ink);
+    color: #fff;
+    font-weight: 500;
+  }
+  .sidebar-item.active i { color: var(--yellow); }
+  .sidebar-item i { font-size: 17px; color: var(--text-subtle); }
+  .sidebar-badge {
+    margin-left: auto;
+    background: var(--yellow);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; font-weight: 500;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .sidebar-user {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+  }
+  .sidebar-user:hover { background: var(--bg-hover); }
+  .sidebar-user-avatar {
+    width: 30px; height: 30px;
+    background: var(--ink); color: var(--yellow);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Geist', sans-serif;
+    font-size: 11px; font-weight: 600;
+  }
+  .sidebar-user-info { flex: 1; min-width: 0; }
+  .sidebar-user-name { font-size: 13px; font-weight: 500; color: var(--ink); }
+  .sidebar-user-email { font-size: 11px; color: var(--text-faint); }
+
+  /* ============ MAIN ============ */
+  .main { padding: 0; overflow: hidden; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 5;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px; font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    color: var(--ink);
+    transition: all 0.1s;
+    font-family: inherit;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: var(--text-faint); }
+  .btn-primary {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .btn-primary:hover { background: #1E293B; border-color: #1E293B; }
+  .btn-yellow {
+    background: var(--yellow);
+    color: var(--ink);
+    border-color: var(--yellow-dark);
+    font-weight: 600;
+  }
+  .btn-yellow:hover { background: var(--yellow-dark); }
+  .btn-icon {
+    width: 32px; height: 32px;
+    padding: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-icon i { font-size: 15px; color: var(--text-muted); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 11px 20px; font-size: 14px; }
+
+  /* ========= SEARCH PAGE ========= */
+  .page-search {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: calc(100vh - 60px);
+    padding: 40px;
+    background: var(--bg-app);
+  }
+  .search-hero {
+    width: 100%;
+    max-width: 720px;
+    text-align: center;
+  }
+  .search-hello {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 12px; color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .search-hello-dot { width: 6px; height: 6px; background: var(--yellow); border-radius: 50%; }
+  .search-h1 {
+    font-size: 38px; line-height: 1.1;
+    font-weight: 600; letter-spacing: -0.035em;
+    margin-bottom: 12px;
+  }
+  .search-h1 .yellow-highlight {
+    background: var(--yellow);
+    padding: 0 6px;
+    border-radius: 4px;
+  }
+  .search-sub {
+    font-size: 15px; color: var(--text-muted);
+    margin-bottom: 32px;
+  }
+
+  .input-tabs {
+    display: inline-flex;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    margin-bottom: 16px;
+  }
+  .input-tab {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 14px;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-muted);
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    transition: all 0.1s;
+  }
+  .input-tab.active {
+    background: var(--ink);
+    color: #fff;
+  }
+  .input-tab.active i { color: var(--yellow); }
+  .input-tab i { font-size: 14px; }
+
+  .search-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 18px;
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 4px 16px rgba(15,23,42,0.04);
+    text-align: left;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .search-box:focus-within {
+    border-color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15,23,42,0.06), 0 8px 24px rgba(15,23,42,0.08);
+  }
+  .search-textarea {
+    width: 100%;
+    min-height: 76px;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink);
+    background: transparent;
+    resize: none;
+    letter-spacing: -0.005em;
+  }
+  .search-textarea::placeholder { color: var(--text-faint); }
+
+  .search-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-soft);
+    margin-top: 14px;
+  }
+  .search-tools { display: flex; gap: 6px; }
+  .search-tool {
+    width: 30px; height: 30px;
+    border: 1px solid var(--border);
+    background: var(--bg-surface);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.1s;
+  }
+  .search-tool:hover { background: var(--bg-hover); color: var(--ink); border-color: var(--text-faint); }
+  .search-tool i { font-size: 14px; }
+
+  .search-examples { margin-top: 32px; text-align: left; }
+  .examples-label {
+    font-family: 'Geist', sans-serif;
+    font-size: 11px; color: var(--text-faint);
+    letter-spacing: 0.08em; font-weight: 600;
+    margin-bottom: 12px; text-align: center;
+  }
+  .examples-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .example-card {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: all 0.1s;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+    font-size: 13px;
+  }
+  .example-card:hover {
+    border-color: var(--ink);
+    background: var(--bg-hover);
+  }
+  .example-icon {
+    width: 32px; height: 32px;
+    background: var(--bg-hover);
+    border-radius: 7px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--text-muted);
+  }
+  .example-icon i { font-size: 16px; }
+
+  .trusted-by {
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-soft);
+    text-align: center;
+  }
+  .trusted-by-label {
+    font-size: 12px; color: var(--text-faint);
+    margin-bottom: 14px;
+  }
+  .trusted-logos {
+    display: flex; justify-content: center; align-items: center; gap: 32px;
+    color: var(--text-faint);
+    font-weight: 600; font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+
+  /* ========= MATCHES PAGE ========= */
+  .page-matches {
+    display: grid;
+    grid-template-columns: 268px 1fr;
+    min-height: calc(100vh - 60px);
+  }
+
+  .filters {
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    padding: 20px;
+    overflow-y: auto;
+    max-height: calc(100vh - 60px);
+    position: sticky; top: 60px;
+  }
+  .filters-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 16px;
+  }
+  .filters-title { font-family: 'Geist', sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+  .filters-clear {
+    font-size: 12px; color: var(--text-muted);
+    background: none; border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: inherit;
+  }
+  .filters-clear:hover { background: var(--bg-hover); color: var(--ink); }
+
+  .filter-search {
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .filter-search input {
+    width: 100%;
+    padding: 7px 10px 7px 30px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-family: inherit;
+    background: var(--bg-app);
+    outline: none;
+    color: var(--ink);
+  }
+  .filter-search input:focus {
+    border-color: var(--ink);
+    background: var(--bg-surface);
+  }
+  .filter-search i {
+    position: absolute;
+    left: 9px; top: 50%; transform: translateY(-50%);
+    color: var(--text-faint);
+    font-size: 14px;
+  }
+
+  .filter-section {
+    border-top: 1px solid var(--border-soft);
+    padding: 14px 0;
+  }
+  .filter-section:first-of-type { border-top: none; padding-top: 0; }
+  .filter-section-title {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: 'Geist', sans-serif;
+    font-size: 12px; font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .filter-section-title i {
+    font-size: 14px; color: var(--text-faint);
+    transition: transform 0.15s;
+  }
+  .filter-section.collapsed .filter-section-title i {
+    transform: rotate(-90deg);
+  }
+  .filter-section.collapsed .filter-list { display: none; }
+
+  .filter-list { display: flex; flex-direction: column; gap: 2px; }
+  .filter-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 4px;
+    font-size: 13px;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .filter-item:hover { background: var(--bg-hover); color: var(--ink); }
+  .filter-item input[type="checkbox"] {
+    width: 14px; height: 14px;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+  .filter-count {
+    margin-left: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-faint);
+  }
+  .filter-show-more {
+    font-size: 12px; color: var(--ink);
+    background: none; border: none;
+    cursor: pointer;
+    padding: 4px;
+    text-decoration: underline;
+    font-family: inherit;
+    margin-top: 4px;
+  }
+
+  /* MATCHES CONTENT */
+  .matches-content {
+    padding: 24px 32px;
+    overflow-y: auto;
+    max-height: calc(100vh - 60px);
+  }
+
+  .matches-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+  .matches-h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; letter-spacing: -0.025em; }
+  .matches-meta {
+    font-size: 13px; color: var(--text-muted);
+  }
+  .matches-meta strong { color: var(--ink); font-weight: 600; }
+  .matches-meta .mono { color: var(--ink); font-weight: 500; }
+  .matches-controls {
+    display: flex; align-items: center; gap: 8px;
+    flex-shrink: 0;
+  }
+  .sort-select {
+    padding: 7px 28px 7px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    background: var(--bg-surface)
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>")
+      no-repeat right 8px center;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--ink);
+  }
+
+  .matches-query-bar {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--yellow);
+    border-radius: var(--radius-lg);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px;
+  }
+  .matches-query-bar i { color: var(--text-muted); font-size: 16px; }
+  .matches-query-bar strong { font-weight: 600; color: var(--ink); }
+  .matches-query-edit {
+    margin-left: auto;
+    font-size: 12px;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 4px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .matches-query-edit:hover { background: var(--bg-hover); border-color: var(--ink); }
+
+  .matches-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .match-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    transition: all 0.12s;
+  }
+  .match-card:hover {
+    border-color: var(--ink);
+    box-shadow: 0 1px 2px rgba(15,23,42,0.04), 0 8px 24px rgba(15,23,42,0.06);
+  }
+  .match-card.featured {
+    border-color: var(--border);
+    border-left: 3px solid var(--yellow);
+  }
+
+  .match-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .match-photo {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Geist', sans-serif;
+    font-size: 15px; font-weight: 600;
+    letter-spacing: -0.02em;
+    flex-shrink: 0;
+  }
+
+  .match-body { min-width: 0; }
+  .match-name-row {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+  }
+  .match-name {
+    font-family: 'Geist', sans-serif;
+    font-size: 16px; font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .match-mutuals-pill {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    font-size: 11px; font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .match-mutuals-pill i {
+    font-size: 11px;
+    color: var(--ink);
+    background: var(--yellow);
+    border-radius: 50%;
+    padding: 2px;
+    width: 14px; height: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+
+  .match-title {
+    font-size: 13px; color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .match-tags {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .match-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text-muted);
+    background: var(--bg-app);
+  }
+  .match-why {
+    background: var(--bg-app);
+    border-left: 2px solid var(--yellow);
+    padding: 10px 12px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    line-height: 1.55;
+  }
+  .match-why-label {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: 'Geist', sans-serif;
+    font-size: 10px; font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .match-why-label i { font-size: 12px; }
+
+  .match-actions {
+    display: flex; gap: 8px;
+    margin-top: 4px;
+  }
+
+  .match-side {
+    display: flex; flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .match-score {
+    display: inline-flex;
+    flex-direction: column; align-items: center;
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 8px 14px;
+    min-width: 70px;
+    position: relative;
+  }
+  .match-score-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px; font-weight: 500;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .match-score-dot {
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--score-high);
+  }
+  .match-score-dot.mid { background: var(--score-mid); }
+  .match-score-dot.low { background: var(--score-low); }
+  .match-score-label {
+    font-family: 'Geist', sans-serif;
+    font-size: 9px; color: var(--text-faint);
+    margin-top: 4px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    font-weight: 600;
+  }
+  .match-card-icon {
+    width: 28px; height: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-muted);
+    cursor: pointer;
+    background: var(--bg-surface);
+    transition: all 0.1s;
+  }
+  .match-card-icon:hover { color: var(--ink); border-color: var(--ink); }
+  .match-card-icon i { font-size: 14px; }
+
+  /* ========= PROFILE PAGE ========= */
+  .page-profile {
+    padding: 32px;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+
+  .profile-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .profile-toggle {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px;
+  }
+  .toggle-switch {
+    position: relative;
+    width: 38px; height: 22px;
+    background: var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .toggle-switch::after {
+    content: '';
+    position: absolute;
+    top: 3px; right: 3px;
+    width: 16px; height: 16px;
+    background: var(--yellow);
+    border-radius: 50%;
+    transition: 0.15s;
+  }
+  .toggle-switch.off { background: var(--border); }
+  .toggle-switch.off::after { right: auto; left: 3px; background: #fff; }
+
+  .profile-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+
+  .profile-identity {
+    display: flex; align-items: center; gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 22px;
+  }
+  .profile-photo {
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Geist', sans-serif;
+    font-size: 26px; font-weight: 600;
+    flex-shrink: 0;
+    position: relative;
+    letter-spacing: -0.02em;
+  }
+  .profile-photo-edit {
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 24px; height: 24px;
+    background: var(--yellow);
+    border: 2px solid var(--bg-surface);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .profile-photo-edit i { font-size: 12px; color: var(--ink); }
+
+  .profile-identity-info { flex: 1; min-width: 0; }
+  .profile-name {
+    font-size: 22px; font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .profile-headline {
+    font-size: 14px; color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .profile-meta {
+    display: flex; gap: 14px; flex-wrap: wrap;
+    font-size: 12px; color: var(--text-subtle);
+  }
+  .profile-meta span { display: inline-flex; align-items: center; gap: 5px; }
+  .profile-meta i { font-size: 13px; }
+
+  .profile-section { margin-bottom: 22px; }
+  .profile-section:last-child { margin-bottom: 0; }
+  .profile-section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+  }
+  .profile-section-title {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'Geist', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .profile-section-title i { color: var(--text-subtle); font-size: 16px; }
+
+  .pill-list { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 11px;
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .pill.yellow {
+    background: var(--yellow-soft);
+    border-color: var(--yellow-dark);
+    color: var(--ink);
+  }
+  .pill-add {
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-style: dashed;
+    font-family: inherit;
+  }
+  .pill-add:hover { background: var(--bg-hover); color: var(--ink); border-color: var(--ink); }
+  .pill i { font-size: 12px; cursor: pointer; opacity: 0.5; }
+  .pill i:hover { opacity: 1; }
+
+  .profile-textbox {
+    padding: 14px 16px;
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .profile-stat {
+    background: var(--bg-app);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+  }
+  .profile-stat-label {
+    font-family: 'Geist', sans-serif;
+    font-size: 10px; color: var(--text-faint);
+    letter-spacing: 0.08em; font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .profile-stat-value {
+    font-size: 24px; font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .profile-stat-trend {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--score-high);
+    margin-top: 6px;
+    font-weight: 500;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+  .page-matches.active { display: grid; }
+  .page-search.active { display: flex; }
+
+  @media (max-width: 900px) {
+    .app { grid-template-columns: 1fr; }
+    .sidebar {
+      position: relative;
+      height: auto;
+      flex-direction: row;
+      overflow-x: auto;
+      padding: 12px;
+    }
+    .sidebar-section { display: flex; gap: 4px; margin: 0; }
+    .sidebar-section-label { display: none; }
+    .sidebar-footer { display: none; }
+    .page-matches { grid-template-columns: 1fr; }
+    .filters { position: relative; max-height: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <svg width="28" height="28" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 8 L33 6 L35 28 L7 30 Z" fill="#FCDC2A" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+        <circle cx="20" cy="16" r="3" fill="#0F172A"/>
+        <path d="M14 24 Q14 19 20 19 Q26 19 26 24" fill="#0F172A"/>
+        <path d="M5 30 L7 33 L35 31 L33 28" fill="#0F172A" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <span class="sidebar-logo-name">Namecard<span>.ai</span></span>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Workspace</div>
+      <button class="sidebar-item" data-page="search">
+        <i class="ti ti-sparkles"></i>
+        <span>New search</span>
+      </button>
+      <button class="sidebar-item active" data-page="matches">
+        <i class="ti ti-users"></i>
+        <span>Matches</span>
+        <span class="sidebar-badge">12</span>
+      </button>
+      <button class="sidebar-item" data-page="profile">
+        <i class="ti ti-user-circle"></i>
+        <span>My profile</span>
+      </button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Recent searches</div>
+      <button class="sidebar-item">
+        <i class="ti ti-history"></i>
+        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Tax prep for tech startups</span>
+      </button>
+      <button class="sidebar-item">
+        <i class="ti ti-history"></i>
+        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">SaaS distributors in APAC</span>
+      </button>
+      <button class="sidebar-item">
+        <i class="ti ti-history"></i>
+        <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">COMPUTEX attendee leads</span>
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-user-avatar">EL</div>
+        <div class="sidebar-user-info">
+          <div class="sidebar-user-name">Elaine Lee</div>
+          <div class="sidebar-user-email">Pro plan</div>
+        </div>
+        <i class="ti ti-dots" style="color: var(--text-faint); font-size: 16px;"></i>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- SEARCH PAGE -->
+    <div class="page page-search" id="page-search">
+      <div class="search-hero">
+        <div class="search-hello">
+          <span class="search-hello-dot"></span>
+          <span>Welcome back, Elaine</span>
+        </div>
+
+        <h1 class="search-h1">Who do you want to <span class="yellow-highlight">meet this week</span>?</h1>
+        <p class="search-sub">Tell us in plain English. We'll find verified buyers and the mutuals who can introduce you.</p>
+
+        <div class="input-tabs">
+          <button class="input-tab active">
+            <i class="ti ti-edit"></i>
+            <span>Describe</span>
+          </button>
+          <button class="input-tab">
+            <i class="ti ti-link"></i>
+            <span>Website URL</span>
+          </button>
+          <button class="input-tab">
+            <i class="ti ti-file-upload"></i>
+            <span>Upload PDF</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <textarea class="search-textarea" placeholder="e.g., I do tax prep for tech startups under 50 employees, ideally Series A in NYC or SF…"></textarea>
+          <div class="search-footer">
+            <div class="search-tools">
+              <button class="search-tool" title="Add location"><i class="ti ti-map-pin"></i></button>
+              <button class="search-tool" title="Industry filter"><i class="ti ti-building"></i></button>
+              <button class="search-tool" title="Add team size"><i class="ti ti-users"></i></button>
+            </div>
+            <button class="btn btn-primary btn-lg">
+              Find my matches
+              <i class="ti ti-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-examples">
+          <div class="examples-label">OR TRY ONE OF THESE</div>
+          <div class="examples-grid">
+            <button class="example-card">
+              <div class="example-icon"><i class="ti ti-home"></i></div>
+              <span>I provide home mortgage loans and want to find real estate agents</span>
+            </button>
+            <button class="example-card">
+              <div class="example-icon"><i class="ti ti-spray"></i></div>
+              <span>Cleaning services looking for property management referrals</span>
+            </button>
+            <button class="example-card">
+              <div class="example-icon"><i class="ti ti-calculator"></i></div>
+              <span>Looking for companies that need accounting services</span>
+            </button>
+            <button class="example-card">
+              <div class="example-icon"><i class="ti ti-microphone"></i></div>
+              <span>I'm attending COMPUTEX next month — find pre-event meetings</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="trusted-by">
+          <div class="trusted-by-label">Trusted by 1M+ professionals across</div>
+          <div class="trusted-logos">
+            <span>Dots</span>
+            <span>Inventory Quant</span>
+            <span>Events.com</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MATCHES PAGE -->
+    <div class="page page-matches active" id="page-matches">
+
+      <aside class="filters">
+        <div class="filters-header">
+          <div class="filters-title">Filters</div>
+          <button class="filters-clear">Clear all</button>
+        </div>
+
+        <div class="filter-search">
+          <i class="ti ti-search"></i>
+          <input type="text" placeholder="Search filters…" />
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">
+            <span>From your search</span>
+            <i class="ti ti-chevron-down"></i>
+          </div>
+          <div class="filter-list">
+            <label class="filter-item">
+              <input type="checkbox" checked />
+              <span>Tech startups under 50 staff</span>
+              <span class="filter-count">15</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>Tax prep needs</span>
+              <span class="filter-count">8</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>Q4 close timing</span>
+              <span class="filter-count">5</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">
+            <span>Match score</span>
+            <i class="ti ti-chevron-down"></i>
+          </div>
+          <div class="filter-list">
+            <label class="filter-item">
+              <input type="checkbox" checked />
+              <span>90%+</span>
+              <span class="filter-count">7</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" checked />
+              <span>80–89%</span>
+              <span class="filter-count">5</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>70–79%</span>
+              <span class="filter-count">3</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">
+            <span>Region</span>
+            <i class="ti ti-chevron-down"></i>
+          </div>
+          <div class="filter-list">
+            <label class="filter-item">
+              <input type="checkbox" checked />
+              <span>San Francisco Bay Area</span>
+              <span class="filter-count">9</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>New York</span>
+              <span class="filter-count">6</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>Los Angeles</span>
+              <span class="filter-count">2</span>
+            </label>
+            <button class="filter-show-more">Show all 12 regions</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">
+            <span>Industry</span>
+            <i class="ti ti-chevron-down"></i>
+          </div>
+          <div class="filter-list">
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>SaaS</span>
+              <span class="filter-count">8</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>Fintech</span>
+              <span class="filter-count">4</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>AI / ML</span>
+              <span class="filter-count">3</span>
+            </label>
+            <button class="filter-show-more">Show all 9 industries</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <div class="filter-section-title">
+            <span>Mutual connections</span>
+            <i class="ti ti-chevron-down"></i>
+          </div>
+          <div class="filter-list">
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>Has mutuals (any)</span>
+              <span class="filter-count">11</span>
+            </label>
+            <label class="filter-item">
+              <input type="checkbox" />
+              <span>2+ mutuals</span>
+              <span class="filter-count">6</span>
+            </label>
+          </div>
+        </div>
+      </aside>
+
+      <div class="matches-content">
+
+        <div class="matches-header">
+          <div>
+            <div class="matches-h1">Your matches</div>
+            <div class="matches-meta">
+              <strong class="mono">12 results</strong> · Updated 3 hours ago · Refreshes daily at 9am
+            </div>
+          </div>
+          <div class="matches-controls">
+            <select class="sort-select">
+              <option>Sort: Match score</option>
+              <option>Sort: Most recent</option>
+              <option>Sort: Most mutuals</option>
+            </select>
+            <button class="btn btn-icon" title="Export"><i class="ti ti-download"></i></button>
+            <button class="btn btn-icon" title="Share"><i class="ti ti-share"></i></button>
+          </div>
+        </div>
+
+        <div class="matches-query-bar">
+          <i class="ti ti-sparkles"></i>
+          <span>Searching: <strong>"Tax prep for tech startups under 50 employees, ideally Series A in SF or NYC"</strong></span>
+          <button class="matches-query-edit">Edit</button>
+        </div>
+
+        <div class="matches-list">
+
+          <div class="match-card featured">
+            <div class="match-row">
+              <div class="match-photo">SF</div>
+              <div class="match-body">
+                <div class="match-name-row">
+                  <div class="match-name">Sarah Feinstein</div>
+                  <span class="match-mutuals-pill">
+                    <i class="ti ti-users"></i> 3 mutuals
+                  </span>
+                </div>
+                <div class="match-title">CEO &amp; Founder · Lattice Labs · Series A · 22 staff</div>
+
+                <div class="match-tags">
+                  <span class="match-tag">San Francisco</span>
+                  <span class="match-tag">SaaS</span>
+                  <span class="match-tag">B2B</span>
+                  <span class="match-tag">Series A</span>
+                </div>
+
+                <div class="match-why">
+                  <div class="match-why-label">
+                    <i class="ti ti-sparkles"></i> Why this match
+                  </div>
+                  Posted "looking for tax accountant familiar with R&amp;D credits" 2 days ago. Series A close last quarter, Q4 books need to close by Dec 15. You and Sarah share 3 mutuals at Stripe, Airbnb, and Y Combinator.
+                </div>
+
+                <div class="match-actions">
+                  <button class="btn btn-yellow">
+                    <i class="ti ti-mail-forward"></i>
+                    Request warm intro
+                  </button>
+                  <button class="btn">View details</button>
+                  <button class="btn btn-icon" title="Save"><i class="ti ti-bookmark"></i></button>
+                </div>
+              </div>
+              <div class="match-side">
+                <div class="match-score">
+                  <span class="match-score-dot"></span>
+                  <div class="match-score-num">96%</div>
+                  <div class="match-score-label">Match</div>
+                </div>
+                <button class="match-card-icon" title="Dismiss"><i class="ti ti-x"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="match-card">
+            <div class="match-row">
+              <div class="match-photo">JK</div>
+              <div class="match-body">
+                <div class="match-name-row">
+                  <div class="match-name">Jamie Kwan</div>
+                  <span class="match-mutuals-pill">
+                    <i class="ti ti-users"></i> 2 mutuals
+                  </span>
+                </div>
+                <div class="match-title">Co-founder &amp; CTO · Mosaic · Pre-seed · 8 staff</div>
+
+                <div class="match-tags">
+                  <span class="match-tag">San Francisco</span>
+                  <span class="match-tag">Fintech</span>
+                  <span class="match-tag">Pre-seed</span>
+                </div>
+
+                <div class="match-why">
+                  <div class="match-why-label">
+                    <i class="ti ti-sparkles"></i> Why this match
+                  </div>
+                  First-time founder, recently asked LinkedIn network for accounting referrals. Mosaic just closed pre-seed and needs Q4 books prep. Mutuals: Lin Wei (former colleague at Stripe) and David Park (YC W24 batchmate).
+                </div>
+
+                <div class="match-actions">
+                  <button class="btn btn-yellow">
+                    <i class="ti ti-mail-forward"></i>
+                    Request warm intro
+                  </button>
+                  <button class="btn">View details</button>
+                  <button class="btn btn-icon" title="Save"><i class="ti ti-bookmark"></i></button>
+                </div>
+              </div>
+              <div class="match-side">
+                <div class="match-score">
+                  <span class="match-score-dot"></span>
+                  <div class="match-score-num">92%</div>
+                  <div class="match-score-label">Match</div>
+                </div>
+                <button class="match-card-icon" title="Dismiss"><i class="ti ti-x"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="match-card">
+            <div class="match-row">
+              <div class="match-photo">MR</div>
+              <div class="match-body">
+                <div class="match-name-row">
+                  <div class="match-name">Maya Rodriguez</div>
+                  <span class="match-mutuals-pill">
+                    <i class="ti ti-users"></i> 4 mutuals
+                  </span>
+                </div>
+                <div class="match-title">Founder &amp; CEO · Threadline · Series A · 35 staff</div>
+
+                <div class="match-tags">
+                  <span class="match-tag">New York</span>
+                  <span class="match-tag">SaaS</span>
+                  <span class="match-tag">B2B</span>
+                  <span class="match-tag">Series A</span>
+                </div>
+
+                <div class="match-why">
+                  <div class="match-why-label">
+                    <i class="ti ti-sparkles"></i> Why this match
+                  </div>
+                  Currently switching accountants — current firm doesn't handle SaaS revenue recognition well. Threadline raised $12M Series A in March. 4 mutuals via your NYU MBA cohort and First Round network.
+                </div>
+
+                <div class="match-actions">
+                  <button class="btn btn-yellow">
+                    <i class="ti ti-mail-forward"></i>
+                    Request warm intro
+                  </button>
+                  <button class="btn">View details</button>
+                  <button class="btn btn-icon" title="Save"><i class="ti ti-bookmark"></i></button>
+                </div>
+              </div>
+              <div class="match-side">
+                <div class="match-score">
+                  <span class="match-score-dot"></span>
+                  <div class="match-score-num">91%</div>
+                  <div class="match-score-label">Match</div>
+                </div>
+                <button class="match-card-icon" title="Dismiss"><i class="ti ti-x"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="match-card">
+            <div class="match-row">
+              <div class="match-photo">DH</div>
+              <div class="match-body">
+                <div class="match-name-row">
+                  <div class="match-name">Daniel Huang</div>
+                  <span class="match-mutuals-pill">
+                    <i class="ti ti-users"></i> 1 mutual
+                  </span>
+                </div>
+                <div class="match-title">CFO · Glide AI · Seed · 14 staff</div>
+
+                <div class="match-tags">
+                  <span class="match-tag">San Francisco</span>
+                  <span class="match-tag">AI / ML</span>
+                  <span class="match-tag">Seed</span>
+                </div>
+
+                <div class="match-why">
+                  <div class="match-why-label">
+                    <i class="ti ti-sparkles"></i> Why this match
+                  </div>
+                  Recent CFO hire, tasked with selecting tax prep firm before year-end. Smaller deal size than your typical client, but high growth potential — Glide AI tripled revenue in Q3. 1 mutual: Tom Huang (your former coworker at HPE, no relation).
+                </div>
+
+                <div class="match-actions">
+                  <button class="btn btn-yellow">
+                    <i class="ti ti-mail-forward"></i>
+                    Request warm intro
+                  </button>
+                  <button class="btn">View details</button>
+                  <button class="btn btn-icon" title="Save"><i class="ti ti-bookmark"></i></button>
+                </div>
+              </div>
+              <div class="match-side">
+                <div class="match-score">
+                  <span class="match-score-dot mid"></span>
+                  <div class="match-score-num">84%</div>
+                  <div class="match-score-label">Match</div>
+                </div>
+                <button class="match-card-icon" title="Dismiss"><i class="ti ti-x"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="match-card">
+            <div class="match-row">
+              <div class="match-photo">AC</div>
+              <div class="match-body">
+                <div class="match-name-row">
+                  <div class="match-name">Ava Carter</div>
+                </div>
+                <div class="match-title">Operations Lead · Veridian · Series B · 48 staff</div>
+
+                <div class="match-tags">
+                  <span class="match-tag">New York</span>
+                  <span class="match-tag">Climate tech</span>
+                  <span class="match-tag">Series B</span>
+                </div>
+
+                <div class="match-why">
+                  <div class="match-why-label">
+                    <i class="ti ti-sparkles"></i> Why this match
+                  </div>
+                  Veridian outgrew solo accountant and needs firm-level support. Series B close in Sept means complex book restructuring. No direct mutuals, but 3 second-degree connections via your Chainsight network.
+                </div>
+
+                <div class="match-actions">
+                  <button class="btn btn-yellow">
+                    <i class="ti ti-mail-forward"></i>
+                    Request intro path
+                  </button>
+                  <button class="btn">View details</button>
+                  <button class="btn btn-icon" title="Save"><i class="ti ti-bookmark"></i></button>
+                </div>
+              </div>
+              <div class="match-side">
+                <div class="match-score">
+                  <span class="match-score-dot mid"></span>
+                  <div class="match-score-num">82%</div>
+                  <div class="match-score-label">Match</div>
+                </div>
+                <button class="match-card-icon" title="Dismiss"><i class="ti ti-x"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align: center; padding: 24px;">
+            <button class="btn">Show 7 more matches</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PROFILE PAGE -->
+    <div class="page page-profile" id="page-profile">
+
+      <div class="profile-header">
+        <div>
+          <div style="font-family: 'Geist', sans-serif; font-size: 22px; font-weight: 600; letter-spacing: -0.025em;">My profile</div>
+          <div style="font-size: 13px; color: var(--text-muted); margin-top: 2px;">
+            Stronger profile = better matches and warmer intros.
+          </div>
+        </div>
+        <div class="profile-toggle">
+          <span style="color: var(--text-muted);">Public</span>
+          <div class="toggle-switch"></div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-identity">
+          <div class="profile-photo">
+            EL
+            <div class="profile-photo-edit"><i class="ti ti-camera"></i></div>
+          </div>
+          <div class="profile-identity-info">
+            <div class="profile-name">Elaine Lee</div>
+            <div class="profile-headline">Senior PMM · NYU Information Systems · Bilingual EN/ZH</div>
+            <div class="profile-meta">
+              <span><i class="ti ti-mail"></i> liwelaine@gmail.com</span>
+              <span><i class="ti ti-map-pin"></i> New York, NY</span>
+              <span><i class="ti ti-brand-linkedin"></i> linkedin.com/in/i-wen-lee</span>
+            </div>
+          </div>
+          <button class="btn">
+            <i class="ti ti-edit"></i>
+            Edit
+          </button>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-header">
+            <div class="profile-section-title">
+              <i class="ti ti-briefcase"></i>
+              <span>What I offer</span>
+            </div>
+            <button class="btn btn-sm">
+              <i class="ti ti-plus"></i>
+              Add
+            </button>
+          </div>
+          <div class="pill-list">
+            <span class="pill yellow">B2B product marketing<i class="ti ti-x"></i></span>
+            <span class="pill yellow">GTM strategy for AI products<i class="ti ti-x"></i></span>
+            <span class="pill yellow">Enterprise content marketing<i class="ti ti-x"></i></span>
+            <span class="pill yellow">Competitive analysis<i class="ti ti-x"></i></span>
+            <span class="pill yellow">APAC/EMEA partner marketing<i class="ti ti-x"></i></span>
+            <button class="pill pill-add">+ Add another</button>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-header">
+            <div class="profile-section-title">
+              <i class="ti ti-target-arrow"></i>
+              <span>What I'm looking for</span>
+            </div>
+            <button class="btn btn-sm">
+              <i class="ti ti-plus"></i>
+              Add
+            </button>
+          </div>
+          <div class="pill-list">
+            <span class="pill">Senior PMM full-time roles<i class="ti ti-x"></i></span>
+            <span class="pill">NYC-area B2B SaaS / AI infra<i class="ti ti-x"></i></span>
+            <span class="pill">Companies hiring Aug 2026 grads<i class="ti ti-x"></i></span>
+            <button class="pill pill-add">+ Add another</button>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-section-header">
+            <div class="profile-section-title">
+              <i class="ti ti-message-circle"></i>
+              <span>About me</span>
+            </div>
+            <button class="btn btn-sm">
+              <i class="ti ti-edit"></i>
+              Edit
+            </button>
+          </div>
+          <div class="profile-textbox">
+            8 years B2B marketing across AI startups (Chainsight YC W23), enterprise hardware (ASUS, HPE), and e-commerce (PChome). Currently completing M.S. Information Systems at NYU (CS + MBA track). Available for senior PMM roles starting August 2026.
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-section">
+          <div class="profile-section-header">
+            <div class="profile-section-title">
+              <i class="ti ti-chart-line"></i>
+              <span>Profile activity</span>
+            </div>
+            <span style="font-size: 12px; color: var(--text-faint);">Last 30 days</span>
+          </div>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <div class="profile-stat-label">Profile views</div>
+              <div class="profile-stat-value">147</div>
+              <div class="profile-stat-trend">↑ 23% vs last month</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-label">Intros sent</div>
+              <div class="profile-stat-value">14</div>
+              <div class="profile-stat-trend">↑ 4 this week</div>
+            </div>
+            <div class="profile-stat">
+              <div class="profile-stat-label">Reply rate</div>
+              <div class="profile-stat-value">64%</div>
+              <div class="profile-stat-trend">Above network avg (60%)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.sidebar-item[data-page]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const pageId = 'page-' + btn.getAttribute('data-page');
+    document.querySelectorAll('.sidebar-item[data-page]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    window.scrollTo(0, 0);
+  });
+});
+
+document.querySelectorAll('.input-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.input-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+document.querySelectorAll('.filter-section-title').forEach(title => {
+  title.addEventListener('click', () => {
+    title.parentElement.classList.toggle('collapsed');
+  });
+});
+
+document.querySelector('.toggle-switch').addEventListener('click', (e) => {
+  e.currentTarget.classList.toggle('off');
+});
+
+document.querySelectorAll('.example-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const text = card.querySelector('span').textContent;
+    document.querySelector('.search-textarea').value = text;
+    document.querySelector('.search-textarea').focus();
+  });
+});
+</script>
+
+</body>
+</html>
